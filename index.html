@@ -602,15 +602,14 @@
         <div class="divider"><svg><use href="#i-flake"/></svg></div>
       </div>
 
-      <p class="games-intro reveal">Comparte tu idea de juego para la reunión. Al enviarla se abrirá WhatsApp con tu propuesta lista; solo tienes que tocar <strong>Enviar</strong>.</p>
+      <p class="games-intro reveal">Toca uno de estos juegos para cargar sus reglas y materiales, o escribe tu propia idea. Al enviarla se abrirá WhatsApp con tu propuesta lista; solo tienes que tocar <strong>Enviar</strong>.</p>
 
-      <div class="game-ideas reveal" aria-label="Ideas para inspirarte">
-        <button type="button" class="game-chip">Amigo secreto con pistas</button>
-        <button type="button" class="game-chip">Mímica navideña</button>
-        <button type="button" class="game-chip">Bingo de Navidad</button>
-        <button type="button" class="game-chip">Adivina el villancico</button>
-        <button type="button" class="game-chip">Concurso de suéter feo</button>
-        <button type="button" class="game-chip">Búsqueda del tesoro</button>
+      <div class="game-ideas reveal" aria-label="Juegos predeterminados">
+        <button type="button" class="game-chip" data-game="mimica">Mímica navideña</button>
+        <button type="button" class="game-chip" data-game="bingo">Bingo navideño</button>
+        <button type="button" class="game-chip" data-game="villancico">Adivina el villancico o canción</button>
+        <button type="button" class="game-chip" data-game="tesoro">Búsqueda del tesoro navideño</button>
+        <button type="button" class="game-chip" data-game="capas">El regalo envuelto en capas</button>
       </div>
 
       <form class="game-form reveal" id="gameForm" novalidate>
@@ -628,11 +627,11 @@
         </div>
         <div>
           <label for="gDesc">¿Cómo se juega?</label>
-          <textarea id="gDesc" maxlength="800" placeholder="Explica brevemente la dinámica, cuántos jugadores, premios…" required></textarea>
+          <textarea id="gDesc" maxlength="2000" placeholder="Explica brevemente la dinámica, cuántos jugadores, premios…" required></textarea>
         </div>
         <div>
           <label for="gNeeds">Materiales necesarios (opcional)</label>
-          <input id="gNeeds" type="text" maxlength="200" placeholder="Ej.: papelitos, bolsa, cronómetro">
+          <textarea id="gNeeds" maxlength="400" style="min-height:70px" placeholder="Ej.: papelitos, bolsa, cronómetro"></textarea>
         </div>
         <p class="error" id="gError" role="alert"></p>
         <button type="submit" class="btn">
@@ -712,10 +711,74 @@
     var o = document.createElement("option"); o.value = n; o.textContent = n; gName.appendChild(o);
   });
   var gGame = document.getElementById("gGame");
+  var gDesc = document.getElementById("gDesc");
+  var gNeeds = document.getElementById("gNeeds");
+  // Juegos predeterminados: al tocar uno se llenan nombre, reglas y materiales.
+  var JUEGOS = {
+    mimica: {
+      nombre: "Mímica navideña",
+      materiales: "Papelitos con palabras o frases navideñas (películas, personajes, acciones como armar el pesebre o comer buñuelos), una bolsa y cronómetro.",
+      reglas: [
+        "Dividan al grupo en dos equipos.",
+        "Por turnos, un jugador saca un papelito y tiene 60 segundos para actuarlo sin hablar, sin hacer sonidos ni señalar objetos.",
+        "Solo su propio equipo puede adivinar durante ese minuto."
+      ],
+      gana: "Cada acierto suma 1 punto; gana el equipo con más puntos tras 3 o 4 rondas."
+    },
+    bingo: {
+      nombre: "Bingo navideño",
+      materiales: "Cartones impresos o dibujados a mano (cuadrícula de 3x3 o 4x4 con íconos o palabras como estrella, reno, natilla, campana), fichas (granos de fríjol, monedas o dulces) y una bolsa con todas las figuras recortadas.",
+      reglas: [
+        "Entrega un cartón y fichas a cada participante.",
+        "Un moderador saca una figura a la vez y la canta en voz alta; quien la tenga en su cartón coloca una ficha encima.",
+        "Acuerden antes de empezar si gana quien haga línea (horizontal, vertical o diagonal) o cartón lleno."
+      ],
+      gana: "El primero en completar la figura pactada grita \"¡Bingo!\" o \"¡Navidad!\", se revisa su cartón y se lleva el premio."
+    },
+    villancico: {
+      nombre: "Adivina el villancico o canción",
+      materiales: "Celular con lista de reproducción navideña (villancicos tradicionales y música decembrina) y una campana o cuchara para pedir la palabra.",
+      reglas: [
+        "Pongan entre 5 y 10 segundos de una canción y páusenla.",
+        "El primer jugador o equipo que toque la campana (o levante la mano) responde.",
+        "Para sumar punto debe decir el nombre de la canción o cantar la frase exacta que sigue.",
+        "Variante sin celular: tararear la canción con la boca cerrada mientras el equipo adivina."
+      ],
+      gana: "Gana el jugador o equipo que acumule más puntos al terminar la lista."
+    },
+    tesoro: {
+      nombre: "Búsqueda del tesoro navideño",
+      materiales: "Entre 8 y 12 pistas escritas en papel y un premio escondido (bolsa de dulces, chocolates o un regalo sorpresa).",
+      reglas: [
+        "Antes de empezar, esconde las pistas en cadena: la pista 1 lleva a la 2, la 2 a la 3, y así hasta el tesoro.",
+        "Pueden jugar todos juntos cooperando (ideal si hay niños pequeños) o en dos equipos con pistas de distinto color.",
+        "No vale correr dentro de la casa ni esconder pistas en lugares altos o peligrosos."
+      ],
+      gana: "El equipo o grupo que descifre todas las pistas y encuentre el premio final se lo reparte."
+    },
+    capas: {
+      nombre: "El regalo envuelto en capas (bola de papel)",
+      materiales: "Un premio central (chocolates o billete), varios premios pequeños intermedios, papel periódico o papel regalo viejo, cinta y dos dados.",
+      reglas: [
+        "Envuelve el premio grande en 10 a 15 capas de papel; entre capa y capa mete dulces o retos rápidos.",
+        "Sentados en círculo, una persona intenta abrir la bola de papel con las manos (o usando guantes de cocina para hacerlo más difícil) mientras la persona a su derecha tira los dados sin parar.",
+        "Apenas quien tira los dados saque pares (ej. doble 4), quita la bola de papel y ahora le toca abrirla mientras el siguiente tira los dados."
+      ],
+      gana: "Quien logre quitar la última capa se queda con el premio principal (y cada jugador conserva los dulces que fue sacando en su turno)."
+    }
+  };
   document.querySelectorAll(".game-chip").forEach(function(chip){
     chip.addEventListener("click", function(){
-      gGame.value = chip.textContent;
-      document.getElementById("gDesc").focus();
+      var j = JUEGOS[chip.getAttribute("data-game")];
+      if (!j) return;
+      gGame.value = j.nombre;
+      gDesc.value = "Reglas:\n" + j.reglas.map(function(r){ return "• " + r; }).join("\n") +
+        "\n\nCómo se gana: " + j.gana;
+      gNeeds.value = j.materiales;
+      gDesc.style.height = "auto";
+      gDesc.style.height = gDesc.scrollHeight + 4 + "px";
+      document.getElementById("gError").textContent = "";
+      if (!gName.value) gName.focus();
     });
   });
   document.getElementById("gameForm").addEventListener("submit", function(ev){
@@ -733,8 +796,8 @@
     var msg = "🎄 *Idea de juego navideño*\n\n" +
       "*De:* " + nombre + "\n" +
       "*Juego:* " + juego + "\n" +
-      "*¿Cómo se juega?:* " + desc +
-      (mat ? "\n*Materiales:* " + mat : "");
+      "\n*¿Cómo se juega?*\n" + desc +
+      (mat ? "\n\n*Materiales:* " + mat : "");
     var url = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(msg);
     window.open(url, "_blank", "noopener");
   });
