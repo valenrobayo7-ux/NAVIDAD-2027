@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Navidad en familia! · Intercambio de detalles</title>
+<meta name="claude:search" content="Invitación navideña digital para una reunión familiar con intercambio de pequeños detalles. Muestra fecha, horario, reglas y presupuesto del intercambio, la lista de participantes y un mensaje especial. Diseño festivo en verde pino, rojo vino y dorado con árbol iluminado, luces y nieve animada, al estilo de una tarjeta de Navidad.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine:#1f4d3a;
+    --pine-dark:#143426;
+    --pine-soft:#2f6b51;
+    --wine:#7a1f2b;
+    --wine-soft:#9b2c3a;
+    --gold:#c9a24a;
+    --gold-light:#e8cf8a;
+    --ivory:#fbf6ec;
+    --cream:#f4ead7;
+    --ink:#2b2420;
+    --muted:#6b5e55;
+    --white:#ffffff;
+    --serif:"Playfair Display", Georgia, "Times New Roman", serif;
+    --script:"Great Vibes", "Playfair Display", Georgia, serif;
+    --sans:"Nunito Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --radius:22px;
+    --shadow:0 18px 40px -18px rgba(31,77,58,.35), 0 4px 12px -6px rgba(43,36,32,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--ivory);
+    line-height:1.65;
+    font-size:17px;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%}
+
+  /* ---------- Snow canvas ---------- */
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:2}
+
+  /* ---------- Light garland ---------- */
+  .garland{
+    position:absolute;top:0;left:0;right:0;height:70px;z-index:3;pointer-events:none;
+  }
+  .garland svg{width:100%;height:100%}
+  .bulb{animation:twinkle 2.6s ease-in-out infinite}
+  .bulb:nth-child(3n){animation-delay:.6s}
+  .bulb:nth-child(3n+1){animation-delay:1.3s}
+  .bulb:nth-child(4n){animation-delay:1.9s}
+  @keyframes twinkle{
+    0%,100%{opacity:1;filter:drop-shadow(0 0 6px currentColor)}
+    50%{opacity:.45;filter:none}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    padding:90px 22px 70px;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(232,207,138,.28), transparent 60%),
+      radial-gradient(ellipse at 50% 110%, rgba(31,77,58,.9), transparent 70%),
+      linear-gradient(180deg, var(--pine-dark) 0%, var(--pine) 55%, #1b4535 100%);
+    color:var(--ivory);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:-1px;height:90px;
+    background:var(--ivory);
+    clip-path:ellipse(75% 100% at 50% 100%);
+  }
+  .hero .eyebrow{
+    font-family:var(--sans);letter-spacing:.32em;text-transform:uppercase;
+    font-size:.78rem;color:var(--gold-light);font-weight:700;
+  }
+  .hero h1{
+    font-family:var(--serif);font-weight:700;
+    font-size:clamp(2.6rem, 9vw, 5.2rem);
+    line-height:1.05;margin:.35em 0 .25em;
+    color:var(--white);
+    text-shadow:0 2px 30px rgba(232,207,138,.35);
+  }
+  .hero h1 .accent{color:var(--gold-light);font-style:italic}
+  .hero .subtitle{
+    font-family:var(--serif);font-style:italic;
+    font-size:clamp(1.05rem, 3.6vw, 1.4rem);
+    max-width:30ch;margin:0 auto;color:#efe6d2;
+  }
+  .hero-art{width:min(320px, 78vw);margin:18px auto 10px;position:relative;z-index:1}
+  .hero-date{
+    display:inline-flex;align-items:center;gap:.6em;margin-top:18px;
+    padding:.6em 1.3em;border:1px solid rgba(232,207,138,.55);border-radius:999px;
+    color:var(--gold-light);font-weight:700;letter-spacing:.08em;font-size:.95rem;
+    background:rgba(255,255,255,.04);backdrop-filter:blur(2px);
+  }
+  .scroll-hint{
+    position:relative;z-index:1;margin-top:26px;color:var(--gold-light);
+    font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;opacity:.85;
+    text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;
+  }
+  .scroll-hint span.arrow{width:18px;height:18px;border-right:2px solid var(--gold-light);border-bottom:2px solid var(--gold-light);transform:rotate(45deg);animation:bob 2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(6px) rotate(45deg)}}
+
+  .tree-star{transform-origin:160px 34px;animation:starGlow 3s ease-in-out infinite}
+  @keyframes starGlow{0%,100%{filter:drop-shadow(0 0 4px #f3d98a)}50%{filter:drop-shadow(0 0 16px #f3d98a)}}
+  .orn{animation:twinkle 3s ease-in-out infinite}
+  .orn:nth-of-type(2n){animation-delay:.8s}
+  .orn:nth-of-type(3n){animation-delay:1.6s}
+
+  /* ---------- Layout ---------- */
+  main{position:relative;z-index:1}
+  section{padding:72px 22px;position:relative}
+  .wrap{max-width:980px;margin:0 auto}
+  .section-head{text-align:center;margin-bottom:38px}
+  .section-head .kicker{
+    display:inline-block;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--wine);font-weight:700;margin-bottom:10px;
+  }
+  .section-head h2{
+    font-family:var(--serif);font-weight:700;color:var(--pine);
+    font-size:clamp(1.9rem, 6vw, 2.8rem);line-height:1.15;
+  }
+  .divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px auto 0;color:var(--gold)}
+  .divider::before,.divider::after{content:"";height:1px;width:60px;background:linear-gradient(90deg, transparent, var(--gold))}
+  .divider::after{transform:scaleX(-1)}
+  .divider svg{width:18px;height:18px}
+
+  .alt-bg{background:var(--cream)}
+  .alt-bg::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(rgba(201,162,74,.18) 1.2px, transparent 1.2px);
+    background-size:26px 26px;
+  }
+
+  /* ---------- Cards ---------- */
+  .cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit, minmax(230px, 1fr))}
+  .card{
+    background:var(--white);border-radius:var(--radius);padding:28px 24px;text-align:center;
+    box-shadow:var(--shadow);position:relative;border:1px solid rgba(201,162,74,.25);
+  }
+  .card .icon{
+    width:62px;height:62px;margin:0 auto 14px;border-radius:50%;
+    display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%, #fff6dc, var(--gold-light));
+    box-shadow:inset 0 0 0 2px rgba(201,162,74,.5);
+  }
+  .card .icon svg{width:30px;height:30px}
+  .card .label{font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .card .value{font-family:var(--serif);font-size:1.55rem;color:var(--wine);margin-top:4px;line-height:1.25}
+  .card .note{color:var(--muted);font-size:.95rem;margin-top:6px}
+
+  /* ---------- Steps ---------- */
+  .steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));counter-reset:step}
+  .step{
+    background:var(--white);border-radius:var(--radius);padding:30px 24px 26px;
+    box-shadow:var(--shadow);position:relative;border-top:4px solid var(--pine);
+  }
+  .step:nth-child(2){border-top-color:var(--wine)}
+  .step:nth-child(3){border-top-color:var(--gold)}
+  .step .num{
+    font-family:var(--serif);font-size:2.6rem;line-height:1;color:var(--gold);font-weight:700;
+  }
+  .step h3{font-family:var(--serif);color:var(--pine);font-size:1.3rem;margin:8px 0 6px}
+  .step p{color:var(--muted)}
+  .center-quote{
+    margin:34px auto 0;max-width:640px;text-align:center;
+    font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,4vw,1.45rem);color:var(--wine);
+  }
+
+  /* ---------- Rules ---------- */
+  .budget{
+    background:linear-gradient(135deg, var(--pine) 0%, var(--pine-dark) 100%);
+    color:var(--ivory);border-radius:28px;padding:34px 24px;text-align:center;
+    box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:26px;
+  }
+  .budget::before,.budget::after{
+    content:"";position:absolute;width:180px;height:180px;border-radius:50%;
+    border:1px dashed rgba(232,207,138,.35);
+  }
+  .budget::before{top:-70px;left:-60px}
+  .budget::after{bottom:-80px;right:-50px}
+  .budget .label{letter-spacing:.28em;text-transform:uppercase;font-size:.78rem;color:var(--gold-light);font-weight:700}
+  .budget .range{
+    display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,28px);flex-wrap:wrap;margin-top:14px;
+  }
+  .budget .amt{display:flex;flex-direction:column;align-items:center}
+  .budget .amt small{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#d9ceb5}
+  .budget .amt strong{font-family:var(--serif);font-size:clamp(2rem,8vw,2.8rem);color:var(--white);line-height:1.1}
+  .budget .amt em{font-style:normal;font-size:.85rem;color:var(--gold-light);font-weight:700;letter-spacing:.1em}
+  .budget .sep{width:46px;height:2px;background:var(--gold-light);opacity:.7}
+
+  .rules{list-style:none;display:grid;gap:12px}
+  .rules li{
+    display:flex;gap:14px;align-items:flex-start;background:var(--white);
+    padding:16px 18px;border-radius:16px;border:1px solid rgba(201,162,74,.25);
+    box-shadow:0 6px 18px -12px rgba(43,36,32,.25);
+  }
+  .rules li svg{flex:0 0 26px;width:26px;height:26px;margin-top:1px}
+
+  /* ---------- Family ---------- */
+  .family{
+    display:grid;gap:14px;
+    grid-template-columns:repeat(auto-fill, minmax(140px, 1fr));
+  }
+  .member{
+    position:relative;background:var(--white);border-radius:18px;padding:22px 10px 18px;
+    text-align:center;box-shadow:var(--shadow);border:1px solid rgba(201,162,74,.25);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .member:hover{transform:translateY(-4px) rotate(-.6deg)}
+  .member .ball{width:54px;height:62px;margin:0 auto 10px}
+  .member .name{font-family:var(--serif);font-size:1.22rem;color:var(--pine);font-weight:700}
+  .member .tag{
+    display:inline-block;margin-top:6px;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
+    padding:.25em .8em;border-radius:999px;font-weight:700;
+    background:var(--wine);color:var(--white);
+  }
+  .family-note{text-align:center;color:var(--muted);margin-top:24px;font-size:.98rem}
+  .family-note strong{color:var(--pine)}
+
+  /* ---------- Amélie ---------- */
+  .amelie{
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(232,207,138,.35), transparent 55%),
+      radial-gradient(ellipse at 85% 90%, rgba(155,44,58,.10), transparent 55%),
+      #fdf9f2;
+    overflow:hidden;
+  }
+  .amelie-card{
+    max-width:720px;margin:0 auto;position:relative;text-align:center;
+    background:rgba(255,255,255,.85);
+    border-radius:36px;padding:52px 28px 44px;
+    border:1px solid rgba(201,162,74,.45);
+    box-shadow:0 30px 60px -30px rgba(122,31,43,.35);
+  }
+  .amelie-card::before{
+    content:"";position:absolute;inset:10px;border-radius:28px;
+    border:1px dashed rgba(201,162,74,.55);pointer-events:none;
+  }
+  .amelie-card .script{
+    font-family:var(--script);font-size:clamp(3rem,12vw,4.6rem);color:var(--wine);line-height:1;
+  }
+  .amelie-card .sub{
+    font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-top:6px;
+  }
+  .amelie-card blockquote{
+    font-family:var(--serif);font-style:italic;color:var(--ink);
+    font-size:clamp(1.08rem,3.8vw,1.32rem);line-height:1.7;margin:22px auto 0;max-width:34em;
+  }
+  .amelie-card blockquote strong{color:var(--wine);font-weight:500}
+  .amelie-heart{width:64px;margin:0 auto 10px;animation:beat 2.4s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.08)}30%{transform:scale(1)}45%{transform:scale(1.06)}}
+  .float-star{position:absolute;color:var(--gold);opacity:.75;animation:floaty 6s ease-in-out infinite}
+  .float-star svg{width:100%;height:100%}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(12deg)}}
+
+  /* ---------- Juegos ---------- */
+  .games-intro{text-align:center;color:var(--muted);max-width:36em;margin:-14px auto 28px}
+  .game-ideas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:28px}
+  .game-chip{
+    font-family:var(--sans);font-size:.9rem;font-weight:600;cursor:pointer;
+    padding:.5em 1em;border-radius:999px;border:1px solid rgba(201,162,74,.55);
+    background:var(--white);color:var(--pine);transition:background .2s ease, transform .2s ease;
+  }
+  .game-chip:hover{background:var(--cream);transform:translateY(-2px)}
+  .game-chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .game-form{
+    max-width:640px;margin:0 auto;background:var(--white);border-radius:var(--radius);
+    padding:30px 26px;box-shadow:var(--shadow);border:1px solid rgba(201,162,74,.25);
+    border-top:4px solid var(--wine);display:grid;gap:16px;position:relative;
+  }
+  .game-form label{display:block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
+  .game-form input,.game-form select,.game-form textarea{
+    width:100%;font:inherit;font-size:1rem;color:var(--ink);
+    padding:12px 14px;border-radius:12px;border:1px solid rgba(43,36,32,.18);background:var(--ivory);
+  }
+  .game-form textarea{min-height:110px;resize:vertical}
+  .game-form input:focus,.game-form select:focus,.game-form textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+  .game-form .row{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+  .game-form .btn{justify-self:center;padding:14px 26px;font-size:1rem;background:#1f8f4e;box-shadow:0 10px 24px -10px rgba(31,143,78,.7)}
+  .game-form .btn:hover{background:#25a85c}
+  .game-form .hint{text-align:center;font-size:.88rem;color:var(--muted)}
+  .game-form .error{color:var(--wine);font-size:.9rem;text-align:center;min-height:1.2em}
+  @media (max-width:520px){
+    .game-form .row{grid-template-columns:1fr}
+    .game-form .btn{width:auto;height:auto;padding:14px 22px}
+    .game-form .btn .txt{display:inline}
+  }
+
+  /* ---------- Closing ---------- */
+  .closing{
+    background:linear-gradient(180deg, var(--ivory) 0%, var(--cream) 100%);
+    text-align:center;padding-bottom:120px;
+  }
+  .closing p.msg{
+    font-family:var(--serif);font-size:clamp(1.25rem,4.4vw,1.75rem);line-height:1.6;color:var(--pine);
+    max-width:30em;margin:0 auto;
+  }
+  .closing .bless{
+    margin-top:34px;font-family:var(--script);font-size:clamp(2.2rem,9vw,3.4rem);color:var(--wine);line-height:1.2;
+  }
+  .branch{width:min(420px,90%);margin:0 auto 26px}
+
+  /* ---------- Floating controls ---------- */
+  .controls{
+    position:fixed;right:16px;bottom:16px;z-index:10;display:flex;flex-direction:column;gap:10px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;justify-content:center;
+    font-family:var(--sans);font-weight:700;font-size:.9rem;
+    border:none;cursor:pointer;border-radius:999px;padding:12px 18px;
+    background:var(--wine);color:var(--white);
+    box-shadow:0 10px 24px -10px rgba(122,31,43,.7);
+    transition:transform .2s ease, background .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);background:var(--wine-soft)}
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .btn.secondary{background:var(--pine)}
+  .btn.secondary:hover{background:var(--pine-soft)}
+  .btn svg{width:18px;height:18px}
+  .btn[aria-pressed="true"]{background:var(--gold);color:var(--pine-dark)}
+  @media (max-width:520px){
+    .btn .txt{display:none}
+    .btn{width:52px;height:52px;padding:0}
+    .btn svg{width:22px;height:22px}
+  }
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease, transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+  .family .member.reveal{transition-delay:calc(var(--i, 0) * 60ms)}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .reveal{opacity:1;transform:none}
+    #snow{display:none}
+  }
+
+  @media (max-width:520px){
+    body{font-size:16px}
+    section{padding:58px 18px}
+    .family{grid-template-columns:repeat(2, 1fr)}
+    .family .member:last-child:nth-child(odd){grid-column:1 / -1;width:calc(50% - 7px);justify-self:center}
+    .amelie-card{padding:44px 20px 36px}
+  }
+
+  /* ---------- Print ---------- */
+  @media print{
+    @page{size:A4;margin:12mm}
+    body{background:#fff;font-size:12pt}
+    #snow,.controls,.scroll-hint,.garland,#juegos{display:none !important}
+    .reveal{opacity:1 !important;transform:none !important}
+    *{animation:none !important;transition:none !important}
+    .hero{min-height:auto;padding:30px 20px 60px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .hero::after{height:40px}
+    .budget,.member .tag,.alt-bg,.amelie,.closing,.step,.card .icon{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section{padding:30px 10px;break-inside:avoid}
+    .card,.step,.member,.rules li,.amelie-card,.budget{break-inside:avoid;box-shadow:none}
+    .family{grid-template-columns:repeat(4,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- Reusable SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.7 6.1 6.6.6-5 4.4 1.5 6.5L12 16.7 6.2 20.1l1.5-6.5-5-4.4 6.6-.6z"/></symbol>
+    <symbol id="i-flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2M4.4 10.2l3.1-.9-.8-3.2M19.6 13.8l-3.1.9.8 3.2M4.4 13.8l3.1.9-.8 3.2M19.6 10.2l-3.1-.9.8-3.2"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#1f4d3a"/><path d="M7.5 13.5l3.6 3.5 7.4-8" fill="none" stroke="#e8cf8a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#7a1f2b"/><rect x="7" y="11" width="12" height="9" rx="1" fill="#e8cf8a"/><rect x="6" y="8.5" width="14" height="3.5" rx="1" fill="#fff4d6"/><rect x="12" y="8.5" width="2" height="11.5" fill="#7a1f2b"/><path d="M13 8.5c-1.5-3-4.5-3-4.5-1s3 1 4.5 1zm0 0c1.5-3 4.5-3 4.5-1s-3 1-4.5 1z" fill="#fff4d6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#c9a24a"/><path d="M13 19s-6-3.7-6-8a3.2 3.2 0 016-1.6A3.2 3.2 0 0119 11c0 4.3-6 8-6 8z" fill="#fff"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= PORTADA ================= -->
+<header class="hero" id="inicio">
+  <div class="garland" aria-hidden="true">
+    <svg viewBox="0 0 1200 70" preserveAspectRatio="none" id="garlandSvg"></svg>
+  </div>
+
+  <p class="eyebrow">Navidad en familia — Intercambio de detalles</p>
+  <h1>¡Navidad <span class="accent">en familia!</span></h1>
+  <p class="subtitle">Lo importante no es el precio del regalo, sino el cariño con el que se entrega.</p>
+
+  <svg class="hero-art" viewBox="0 0 320 330" role="img" aria-label="Árbol de Navidad iluminado con regalos">
+    <defs>
+      <linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c8a63"/><stop offset="1" stop-color="#1c4a36"/></linearGradient>
+      <linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34805a"/><stop offset="1" stop-color="#173e2d"/></linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f3d98a" stop-opacity=".55"/><stop offset="1" stop-color="#f3d98a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="160" cy="160" r="150" fill="url(#glow)"/>
+    <!-- trunk -->
+    <rect x="148" y="240" width="24" height="30" rx="3" fill="#6b4226"/>
+    <!-- layers -->
+    <path d="M160 150 L262 250 Q160 262 58 250 Z" fill="url(#tg2)"/>
+    <path d="M160 104 L240 196 Q160 208 80 196 Z" fill="url(#tg1)"/>
+    <path d="M160 60 L218 140 Q160 150 102 140 Z" fill="url(#tg1)"/>
+    <!-- garland on tree -->
+    <path d="M110 136 Q160 156 212 128" fill="none" stroke="#e8cf8a" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <path d="M90 190 Q160 214 232 180" fill="none" stroke="#e8cf8a" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <path d="M70 244 Q160 268 252 236" fill="none" stroke="#e8cf8a" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <!-- ornaments -->
+    <g>
+      <circle class="orn" cx="135" cy="118" r="6" fill="#b8323f" style="color:#ff6b6b"/>
+      <circle class="orn" cx="182" cy="126" r="5.5" fill="#e8cf8a" style="color:#f3d98a"/>
+      <circle class="orn" cx="160" cy="98" r="4.5" fill="#fff" style="color:#fff"/>
+      <circle class="orn" cx="112" cy="178" r="6.5" fill="#e8cf8a" style="color:#f3d98a"/>
+      <circle class="orn" cx="150" cy="170" r="6" fill="#b8323f" style="color:#ff6b6b"/>
+      <circle class="orn" cx="200" cy="180" r="6.5" fill="#fff" style="color:#fff"/>
+      <circle class="orn" cx="178" cy="160" r="4.5" fill="#e8cf8a" style="color:#f3d98a"/>
+      <circle class="orn" cx="90" cy="236" r="7" fill="#b8323f" style="color:#ff6b6b"/>
+      <circle class="orn" cx="132" cy="226" r="6" fill="#fff" style="color:#fff"/>
+      <circle class="orn" cx="176" cy="234" r="7" fill="#e8cf8a" style="color:#f3d98a"/>
+      <circle class="orn" cx="222" cy="226" r="6" fill="#b8323f" style="color:#ff6b6b"/>
+      <circle class="orn" cx="160" cy="208" r="5" fill="#fff" style="color:#fff"/>
+    </g>
+    <!-- star -->
+    <g class="tree-star">
+      <path d="M160 14 l7.6 15.4 17 2.5-12.3 12 2.9 16.9L160 52.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z" fill="#f3d98a" stroke="#c9a24a" stroke-width="1.5"/>
+    </g>
+    <!-- gifts -->
+    <g>
+      <rect x="70" y="258" width="58" height="46" rx="4" fill="#7a1f2b"/>
+      <rect x="66" y="250" width="66" height="14" rx="3" fill="#9b2c3a"/>
+      <rect x="95" y="250" width="8" height="54" fill="#e8cf8a"/>
+      <path d="M99 250c-8-14-24-10-18-2 4 4 18 2 18 2zm0 0c8-14 24-10 18-2-4 4-18 2-18 2z" fill="#e8cf8a"/>
+
+      <rect x="190" y="266" width="62" height="38" rx="4" fill="#f4ead7"/>
+      <rect x="186" y="258" width="70" height="12" rx="3" fill="#fff"/>
+      <rect x="217" y="258" width="8" height="46" fill="#1f4d3a"/>
+      <path d="M221 258c-7-12-21-9-16-2 4 4 16 2 16 2zm0 0c7-12 21-9 16-2-4 4-16 2-16 2z" fill="#1f4d3a"/>
+
+      <rect x="136" y="276" width="46" height="30" rx="4" fill="#c9a24a"/>
+      <rect x="133" y="270" width="52" height="10" rx="3" fill="#e8cf8a"/>
+      <rect x="155" y="270" width="7" height="36" fill="#7a1f2b"/>
+    </g>
+    <ellipse cx="160" cy="310" rx="120" ry="8" fill="#000" opacity=".18"/>
+  </svg>
+
+  <div class="hero-date">
+    <svg width="16" height="16" aria-hidden="true"><use href="#i-star"/></svg>
+    27 de diciembre
+    <svg width="16" height="16" aria-hidden="true"><use href="#i-star"/></svg>
+  </div>
+
+  <a class="scroll-hint" href="#detalles">Abrir invitación <span class="arrow"></span></a>
+</header>
+
+<main>
+  <!-- ================= DETALLES ================= -->
+  <section id="detalles">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Detalles del encuentro</span>
+        <h2>Nos reunimos para celebrar</h2>
+        <div class="divider"><svg><use href="#i-star"/></svg></div>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#7a1f2b" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="#7a1f2b"/></svg>
+          </div>
+          <div class="label">Fecha</div>
+          <div class="value">27 de diciembre</div>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#7a1f2b" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          </div>
+          <div class="label">Horario</div>
+          <div class="value">10:00 a. m. – 8:00 p. m.</div>
+          <div class="note">Desde las 10:00 a. m. hasta aproximadamente las 8:00 p. m.</div>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#7a1f2b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v9H5z"/><path d="M3.5 8h17v3h-17zM12 8v12"/><path d="M12 8c-1.5-3.5-5-3.5-5-1.5S12 8 12 8zm0 0c1.5-3.5 5-3.5 5-1.5S12 8 12 8z"/></svg>
+          </div>
+          <div class="label">Motivo</div>
+          <div class="value">Celebración navideña familiar</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DINÁMICA ================= -->
+  <section id="dinamica" class="alt-bg">
+    <div class="wrap" style="position:relative">
+      <div class="section-head reveal">
+        <span class="kicker">Dinámica del intercambio</span>
+        <h2>Así compartiremos nuestros detalles</h2>
+        <div class="divider"><svg><use href="#i-flake"/></svg></div>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <div class="num">01</div>
+          <h3>Prepara tus detalles</h3>
+          <p>Cada participante prepara un detalle para cada uno de los demás integrantes de la lista.</p>
+        </article>
+        <article class="step reveal">
+          <div class="num">02</div>
+          <h3>Llévalos el 27</h3>
+          <p>Todos llevamos nuestros detalles para que nadie se quede sin recibir.</p>
+        </article>
+        <article class="step reveal">
+          <div class="num">03</div>
+          <h3>Dar, recibir y destapar</h3>
+          <p>Todos tendremos la oportunidad de dar, recibir y destapar nuestros regalos.</p>
+        </article>
+      </div>
+
+      <p class="center-quote reveal">“No se trata de competir por quién entrega el regalo más costoso, sino de compartir con cariño.”</p>
+    </div>
+  </section>
+
+  <!-- ================= REGLAS ================= -->
+  <section id="reglas">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Reglas</span>
+        <h2>Presupuesto y condiciones</h2>
+        <div class="divider"><svg><use href="#i-star"/></svg></div>
+      </div>
+
+      <div class="budget reveal">
+        <div class="label">Presupuesto por regalo</div>
+        <div class="range">
+          <div class="amt"><small>Mínimo</small><strong>$5.000</strong><em>COP</em></div>
+          <div class="sep" aria-hidden="true"></div>
+          <div class="amt"><small>Máximo</small><strong>$20.000</strong><em>COP</em></div>
+        </div>
+      </div>
+
+      <ul class="rules">
+        <li class="reveal"><svg><use href="#i-gift"/></svg><span>Cada participante debe preparar un detalle para cada uno de los demás integrantes de la lista.</span></li>
+        <li class="reveal"><svg><use href="#i-check"/></svg><span>Cada regalo debe tener un valor mínimo de <strong>$5.000 COP</strong> y máximo de <strong>$20.000 COP</strong>.</span></li>
+        <li class="reveal"><svg><use href="#i-heart"/></svg><span>Los regalos pueden ser sencillos, creativos y económicos.</span></li>
+        <li class="reveal"><svg><use href="#i-check"/></svg><span>Todos los participantes deben llevar sus detalles para que nadie se quede sin recibir.</span></li>
+        <li class="reveal"><svg><use href="#i-check"/></svg><span>La participación es exclusivamente para las personas de la lista oficial. No se deben agregar personas adicionales.</span></li>
+        <li class="reveal"><svg><use href="#i-heart"/></svg><span>Lo importante no es el precio del regalo, sino el cariño con el que se entrega.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FAMILIA ================= -->
+  <section id="familia" class="alt-bg">
+    <div class="wrap" style="position:relative">
+      <div class="section-head reveal">
+        <span class="kicker">Nuestra familia participante</span>
+        <h2>Los que compartiremos esta Navidad</h2>
+        <div class="divider"><svg><use href="#i-flake"/></svg></div>
+      </div>
+
+      <div class="family" id="familyGrid"></div>
+
+      <p class="family-note reveal">Lista oficial: <strong>11 personas</strong>. La participación es exclusivamente para quienes aparecen aquí.</p>
+    </div>
+  </section>
+
+  <!-- ================= AMÉLIE ================= -->
+  <section id="amelie" class="amelie">
+    <span class="float-star" style="top:10%;left:8%;width:22px;height:22px" aria-hidden="true"><svg><use href="#i-star"/></svg></span>
+    <span class="float-star" style="top:18%;right:10%;width:16px;height:16px;animation-delay:1.5s" aria-hidden="true"><svg><use href="#i-star"/></svg></span>
+    <span class="float-star" style="bottom:12%;left:14%;width:14px;height:14px;animation-delay:3s" aria-hidden="true"><svg><use href="#i-flake"/></svg></span>
+    <span class="float-star" style="bottom:16%;right:8%;width:24px;height:24px;animation-delay:2.2s" aria-hidden="true"><svg><use href="#i-flake"/></svg></span>
+
+    <div class="amelie-card reveal">
+      <svg class="amelie-heart" viewBox="0 0 64 60" aria-hidden="true">
+        <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8cf8a"/><stop offset="1" stop-color="#c9a24a"/></linearGradient></defs>
+        <path d="M32 56S4 39 4 19A13.5 13.5 0 0132 12a13.5 13.5 0 0128 7c0 20-28 37-28 37z" fill="url(#hg)"/>
+        <path d="M32 40l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#fff" transform="translate(0 -18) scale(1)"/>
+      </svg>
+      <div class="sub">Un detalle especial para</div>
+      <div class="script">Amélie</div>
+      <blockquote>
+        “Amélie, por ser la bebé de la casa, no tiene la obligación de entregar detalles si no quiere, pero sí recibirá los regalitos de todos. <strong>Porque ella, por sí misma, es uno de los regalos más hermosos que Dios nos pudo dar</strong>”.
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ================= JUEGOS ================= -->
+  <section id="juegos" class="alt-bg">
+    <div class="wrap" style="position:relative">
+      <div class="section-head reveal">
+        <span class="kicker">Juegos navideños</span>
+        <h2>¿A qué jugamos el 27?</h2>
+        <div class="divider"><svg><use href="#i-flake"/></svg></div>
+      </div>
+
+      <p class="games-intro reveal">Comparte tu idea de juego para la reunión. Al enviarla se abrirá WhatsApp con tu propuesta lista; solo tienes que tocar <strong>Enviar</strong>.</p>
+
+      <div class="game-ideas reveal" aria-label="Ideas para inspirarte">
+        <button type="button" class="game-chip">Amigo secreto con pistas</button>
+        <button type="button" class="game-chip">Mímica navideña</button>
+        <button type="button" class="game-chip">Bingo de Navidad</button>
+        <button type="button" class="game-chip">Adivina el villancico</button>
+        <button type="button" class="game-chip">Concurso de suéter feo</button>
+        <button type="button" class="game-chip">Búsqueda del tesoro</button>
+      </div>
+
+      <form class="game-form reveal" id="gameForm" novalidate>
+        <div class="row">
+          <div>
+            <label for="gName">Tu nombre</label>
+            <select id="gName" required>
+              <option value="">Elige tu nombre…</option>
+            </select>
+          </div>
+          <div>
+            <label for="gGame">Nombre del juego</label>
+            <input id="gGame" type="text" maxlength="80" placeholder="Ej.: Mímica navideña" required>
+          </div>
+        </div>
+        <div>
+          <label for="gDesc">¿Cómo se juega?</label>
+          <textarea id="gDesc" maxlength="800" placeholder="Explica brevemente la dinámica, cuántos jugadores, premios…" required></textarea>
+        </div>
+        <div>
+          <label for="gNeeds">Materiales necesarios (opcional)</label>
+          <input id="gNeeds" type="text" maxlength="200" placeholder="Ej.: papelitos, bolsa, cronómetro">
+        </div>
+        <p class="error" id="gError" role="alert"></p>
+        <button type="submit" class="btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.4a.5.5 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.5-.3z"/></svg>
+          <span class="txt">Enviar idea por WhatsApp</span>
+        </button>
+        <p class="hint">Puedes enviar todas las ideas que quieras.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= MENSAJE FINAL ================= -->
+  <section id="final" class="closing">
+    <div class="wrap">
+      <svg class="branch reveal" viewBox="0 0 420 70" aria-hidden="true">
+        <g stroke="#1f4d3a" stroke-width="2.2" stroke-linecap="round" fill="none">
+          <path d="M20 40 Q210 20 400 40"/>
+          <path d="M60 36l12-12M60 36l10 14M100 31l12-14M100 31l10 15M140 28l11-15M140 28l9 15M180 26l10-15M180 26l8 15"/>
+          <path d="M360 36l-12-12M360 36l-10 14M320 31l-12-14M320 31l-10 15M280 28l-11-15M280 28l-9 15M240 26l-10-15M240 26l-8 15"/>
+        </g>
+        <circle cx="210" cy="44" r="10" fill="#7a1f2b"/><rect x="206" y="30" width="8" height="5" rx="1" fill="#c9a24a"/>
+        <circle cx="185" cy="40" r="6" fill="#c9a24a"/><circle cx="235" cy="40" r="6" fill="#c9a24a"/>
+        <circle cx="206" cy="40" r="3" fill="#fff" opacity=".55"/>
+      </svg>
+
+      <p class="msg reveal">Un detalle pequeño, entregado con mucho amor, puede convertirse en un recuerdo enorme. Que esta Navidad nos encuentre unidos, agradecidos y con muchas razones para sonreír.</p>
+      <p class="bless reveal">Con mucho amor, ¡Dios los bendiga!</p>
+    </div>
+  </section>
+</main>
+
+<!-- ================= CONTROLES ================= -->
+<div class="controls">
+  <button class="btn" id="musicBtn" aria-pressed="false" aria-label="Activar música">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 17.5V6.2l11-2.2v11.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><ellipse cx="6.5" cy="17.5" rx="3" ry="2.4"/><ellipse cx="17.5" cy="15.3" rx="3" ry="2.4"/></svg>
+    <span class="txt" id="musicTxt">Música</span>
+  </button>
+  <button class="btn secondary" id="printBtn" aria-label="Imprimir o guardar como PDF">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
+    <span class="txt">Imprimir / PDF</span>
+  </button>
+</div>
+
+<script>
+(function(){
+  /* ---------- Participantes (lista oficial) ---------- */
+  var participantes = ["Santy","María P","Amélie","Drago","Liseth","Valentina","David","Jamid","Sara","Marian","Daniel"];
+  var colores = [
+    ["#7a1f2b","#b8323f"],["#1f4d3a","#3c8a63"],["#c9a24a","#e8cf8a"]
+  ];
+  var grid = document.getElementById("familyGrid");
+  participantes.forEach(function(nombre, i){
+    var c = colores[i % 3];
+    var el = document.createElement("article");
+    el.className = "member reveal";
+    el.style.setProperty("--i", i);
+    var gid = "bg" + i;
+    el.innerHTML =
+      '<svg class="ball" viewBox="0 0 54 62" aria-hidden="true">' +
+        '<defs><radialGradient id="'+gid+'" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[0]+'"/></radialGradient></defs>' +
+        '<path d="M27 0v8" stroke="#c9a24a" stroke-width="1.5"/>' +
+        '<rect x="20" y="7" width="14" height="7" rx="2" fill="#c9a24a"/>' +
+        '<circle cx="27" cy="37" r="23" fill="url(#'+gid+')"/>' +
+        '<path d="M6 34 Q27 44 48 34" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none" stroke-dasharray="1 4" stroke-linecap="round"/>' +
+        '<ellipse cx="19" cy="28" rx="5" ry="3" fill="#fff" opacity=".45" transform="rotate(-30 19 28)"/>' +
+      '</svg>' +
+      '<div class="name"></div>';
+    el.querySelector(".name").textContent = nombre;
+    grid.appendChild(el);
+  });
+
+  /* ---------- Sugerencias de juegos → WhatsApp ---------- */
+  // Número que recibe las ideas: código de país + número, solo dígitos (57 = Colombia).
+  var WHATSAPP_NUMERO = "573015822316";
+  var gName = document.getElementById("gName");
+  participantes.forEach(function(n){
+    var o = document.createElement("option"); o.value = n; o.textContent = n; gName.appendChild(o);
+  });
+  var gGame = document.getElementById("gGame");
+  document.querySelectorAll(".game-chip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      gGame.value = chip.textContent;
+      document.getElementById("gDesc").focus();
+    });
+  });
+  document.getElementById("gameForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var nombre = gName.value.trim();
+    var juego = gGame.value.trim();
+    var desc = document.getElementById("gDesc").value.trim();
+    var mat = document.getElementById("gNeeds").value.trim();
+    var err = document.getElementById("gError");
+    if (!nombre || !juego || !desc){
+      err.textContent = "Por favor completa tu nombre, el juego y cómo se juega.";
+      return;
+    }
+    err.textContent = "";
+    var msg = "🎄 *Idea de juego navideño*\n\n" +
+      "*De:* " + nombre + "\n" +
+      "*Juego:* " + juego + "\n" +
+      "*¿Cómo se juega?:* " + desc +
+      (mat ? "\n*Materiales:* " + mat : "");
+    var url = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(msg);
+    window.open(url, "_blank", "noopener");
+  });
+
+  /* ---------- Guirnalda de luces ---------- */
+  var g = document.getElementById("garlandSvg");
+  var ns = "http://www.w3.org/2000/svg";
+  var wire = document.createElementNS(ns, "path");
+  var d = "M0 10";
+  var seg = 8, w = 1200 / seg;
+  for (var s = 0; s < seg; s++){ d += " Q" + (s*w + w/2) + " 44 " + ((s+1)*w) + " 10"; }
+  wire.setAttribute("d", d);
+  wire.setAttribute("fill", "none");
+  wire.setAttribute("stroke", "#0e2a1e");
+  wire.setAttribute("stroke-width", "2");
+  g.appendChild(wire);
+  var bulbColors = ["#f3d98a","#ff6b6b","#ffffff","#7fd1a8","#f3d98a","#ff9f6b"];
+  var count = 0;
+  for (var s2 = 0; s2 < seg; s2++){
+    for (var k = 1; k <= 3; k++){
+      var t = k/4;
+      var x0 = s2*w, x1 = x0 + w/2, x2 = x0 + w;
+      var x = (1-t)*(1-t)*x0 + 2*(1-t)*t*x1 + t*t*x2;
+      var y = (1-t)*(1-t)*10 + 2*(1-t)*t*44 + t*t*10;
+      var col = bulbColors[count++ % bulbColors.length];
+      var b = document.createElementNS(ns, "ellipse");
+      b.setAttribute("cx", x); b.setAttribute("cy", y + 7);
+      b.setAttribute("rx", 4.5); b.setAttribute("ry", 7);
+      b.setAttribute("fill", col);
+      b.setAttribute("class", "bulb");
+      b.style.color = col;
+      b.style.animationDelay = (Math.random()*2.5).toFixed(2) + "s";
+      g.appendChild(b);
+    }
+  }
+
+  /* ---------- Aparición suave al hacer scroll ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+    reveals.forEach(function(r){ io.observe(r); });
+  } else {
+    reveals.forEach(function(r){ r.classList.add("in"); });
+  }
+
+  /* ---------- Nieve sutil ---------- */
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canvas = document.getElementById("snow");
+  var ctx = canvas.getContext("2d");
+  var flakes = [], W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function resize(){
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + "px"; canvas.style.height = H + "px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var target = Math.round(Math.min(70, W / 14));
+    while (flakes.length < target) flakes.push(newFlake(true));
+    flakes.length = target;
+  }
+  function newFlake(anywhere){
+    return {
+      x: Math.random()*W,
+      y: anywhere ? Math.random()*H : -10,
+      r: Math.random()*2.4 + .8,
+      vy: Math.random()*.5 + .25,
+      sway: Math.random()*Math.PI*2,
+      sw: Math.random()*.012 + .004,
+      a: Math.random()*.5 + .35
+    };
+  }
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    var heroBottom = document.querySelector(".hero").getBoundingClientRect().bottom;
+    for (var i=0;i<flakes.length;i++){
+      var f = flakes[i];
+      f.y += f.vy; f.sway += f.sw; f.x += Math.sin(f.sway)*.35;
+      if (f.y > H + 10){ flakes[i] = newFlake(false); continue; }
+      var onDark = f.y < heroBottom;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+      ctx.fillStyle = onDark ? "rgba(255,255,255,"+f.a+")" : "rgba(201,162,74,"+(f.a*.55)+")";
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  if (!reduce){ resize(); window.addEventListener("resize", resize); requestAnimationFrame(frame); }
+
+  /* ---------- Música: melodía original generada en el navegador (sin archivos ni derechos de autor) ---------- */
+  var audioCtx = null, master = null, playing = false, timer = null, nextTime = 0, step = 0;
+  // Melodía original tipo caja musical (frecuencias en Hz; 0 = silencio)
+  var N = {C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392.00,A4:440.00,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,A5:880.00};
+  var melody = [
+    ["E5",1],["G5",1],["C5",1],["E5",1], ["D5",1],["F5",1],["B4",2],
+    ["C5",1],["E5",1],["A4",1],["C5",1], ["B4",1],["D5",1],["G4",2],
+    ["A4",1],["C5",1],["F5",1],["E5",1], ["D5",1],["C5",1],["A4",2],
+    ["G4",1],["B4",1],["D5",1],["F5",1], ["E5",2],["C5",2]
+  ];
+  var bass = ["C4","G4","A4","E4","F4","C4","G4","C4"];
+  var beat = 0.42;
+
+  function bell(freq, t, dur, vol){
+    var o1 = audioCtx.createOscillator(), o2 = audioCtx.createOscillator(), gn = audioCtx.createGain();
+    o1.type = "sine"; o2.type = "triangle";
+    o1.frequency.value = freq; o2.frequency.value = freq * 2;
+    var g2 = audioCtx.createGain(); g2.gain.value = .18;
+    o1.connect(gn); o2.connect(g2); g2.connect(gn); gn.connect(master);
+    gn.gain.setValueAtTime(0.0001, t);
+    gn.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+    gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o1.start(t); o2.start(t); o1.stop(t + dur + .05); o2.stop(t + dur + .05);
+  }
+  function schedule(){
+    while (nextTime < audioCtx.currentTime + 0.3){
+      var m = melody[step % melody.length];
+      bell(N[m[0]], nextTime, Math.max(1.2, m[1]*beat*2.2), .16);
+      // acompañamiento suave cada 4 tiempos
+      if (beatCount % 4 === 0){
+        var bn = bass[Math.floor(beatCount/4) % bass.length];
+        bell(N[bn]/2, nextTime, 2.4, .10);
+      }
+      beatCount += m[1];
+      nextTime += m[1] * beat;
+      step++;
+    }
+  }
+  var beatCount = 0;
+  var musicBtn = document.getElementById("musicBtn");
+  var musicTxt = document.getElementById("musicTxt");
+  musicBtn.addEventListener("click", function(){
+    if (!audioCtx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC){ musicTxt.textContent = "No disponible"; return; }
+      audioCtx = new AC();
+      master = audioCtx.createGain(); master.gain.value = .55;
+      var lp = audioCtx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3200;
+      master.connect(lp); lp.connect(audioCtx.destination);
+    }
+    if (!playing){
+      audioCtx.resume();
+      master.gain.cancelScheduledValues(audioCtx.currentTime);
+      master.gain.setValueAtTime(.55, audioCtx.currentTime);
+      nextTime = audioCtx.currentTime + .1;
+      timer = setInterval(schedule, 80);
+      playing = true;
+      musicBtn.setAttribute("aria-pressed","true");
+      musicBtn.setAttribute("aria-label","Pausar música");
+      musicTxt.textContent = "Pausar";
+    } else {
+      clearInterval(timer);
+      master.gain.setTargetAtTime(0.0001, audioCtx.currentTime, .15);
+      playing = false;
+      musicBtn.setAttribute("aria-pressed","false");
+      musicBtn.setAttribute("aria-label","Activar música");
+      musicTxt.textContent = "Música";
+    }
+  });
+
+  /* ---------- Imprimir / PDF ---------- */
+  // En el visor de enlaces (marco embebido) imprimir no está permitido: se oculta el botón.
+  var enMarco = true;
+  try { enMarco = window.self !== window.top; } catch (e) { enMarco = true; }
+  if (enMarco) document.getElementById("printBtn").style.display = "none";
+  document.getElementById("printBtn").addEventListener("click", function(){
+    reveals.forEach(function(r){ r.classList.add("in"); });
+    window.print();
+  });
+  window.addEventListener("beforeprint", function(){ reveals.forEach(function(r){ r.classList.add("in"); }); });
+})();
+</script>
+</body>
+</html>
